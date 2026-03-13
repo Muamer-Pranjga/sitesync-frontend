@@ -5,6 +5,7 @@ const API = 'https://sitesync-wrjy.onrender.com'
 
 function Login({ setToken }) {
   const [username, setUsername] = useState('')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [isRegistering, setIsRegistering] = useState(false)
   const [error, setError] = useState('')
@@ -23,7 +24,7 @@ function Login({ setToken }) {
 
   const handleRegister = async () => {
     try {
-      await axios.post(`${API}/register`, { username, email: username, password })
+      await axios.post(`${API}/register`, { username, email, password })
       handleLogin()
     } catch (err) {
       setError('Registration failed')
@@ -41,6 +42,14 @@ function Login({ setToken }) {
         onChange={e => setUsername(e.target.value)}
         style={{ display: 'block', width: '100%', marginBottom: '10px', padding: '8px' }}
       />
+      {isRegistering && (
+        <input
+          placeholder="Email"
+          value={email}
+          onChange={e => setEmail(e.target.value)}
+          style={{ display: 'block', width: '100%', marginBottom: '10px', padding: '8px' }}
+        />
+      )}
       <input
         type="password"
         placeholder="Password"
